@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-28
+
+### Changed
+- **`td gateway` uses goproxy 1.9.5 (was 1.9.2).** goproxy 1.9.4 changes how it derives the key for each certificate it creates while intercepting HTTPS, now using the whole CA private key. The releases since 1.9.2 also fix closing connections on `Connection: close`, forwarding bytes a client sends before a CONNECT tunnel starts, and upgraded connections such as WebSockets. The Docker image now builds on `alpine:3.25` (was 3.24).
+
 ### Fixed
 - **The Claude Code hook no longer changes whitespace in rewritten commands.** The rewrite rebuilt each command from its whitespace-separated fields joined by single spaces, even inside quotes. A multi-line `git commit -m` arrived as one long subject line, `grep "a  b"` searched for `a b`, and two commands on separate lines ran as one (`git status` then `ls -la` became `td git status ls -la`). The hook now replaces only the binary with `td <tool>` and passes every other byte through unchanged.
 
